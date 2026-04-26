@@ -30,7 +30,7 @@ body {
   font-size: 16px;
   line-height: 1.6;
   color: var(--color-dark);
-  background: var(--color-bg);
+  background: #f7f9fc;
 }
 
 img {
@@ -49,7 +49,7 @@ a {
 }
 
 .section {
-  padding: 96px 0;
+  padding: 76px 0;
 }
 
 h1,
@@ -61,8 +61,8 @@ h3 {
 
 h2 {
   text-align: center;
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
-  color: var(--color-blue);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: #0e1634;
   margin-bottom: 14px;
 }
 
@@ -80,7 +80,7 @@ h2 {
   gap: 8px;
   padding: 12px 24px;
   border: 0;
-  border-radius: var(--radius-btn);
+  border-radius: 8px;
   background: var(--gradient-primary);
   color: var(--color-white);
   font-weight: 700;
@@ -109,26 +109,29 @@ select:focus-visible {
 }
 
 .btn-ghost {
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: var(--gradient-primary);
+  border: 1px solid transparent;
+  color: var(--color-white);
 }
 
 .site-header {
-  position: sticky;
-  top: 10px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
   z-index: 1000;
 }
 
 .navbar {
-  width: min(1240px, 94%);
-  margin: 10px auto 0;
-  padding: 10px 18px;
+  width: min(1240px, 96%);
+  margin: 8px auto 0;
+  padding: 8px 14px;
   border-radius: 999px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  background: rgba(255, 255, 255, 0.62);
+  background: rgba(255, 255, 255, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.5);
   transition: all var(--transition);
 }
@@ -142,6 +145,8 @@ select:focus-visible {
 .brand img {
   height: 48px;
   width: auto;
+  max-width: min(58vw, 280px);
+  object-fit: contain;
 }
 
 .nav-group {
@@ -205,29 +210,32 @@ select:focus-visible {
 
 .hero {
   position: relative;
-  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
-  background: url("assets/hero_image.png") center / cover no-repeat;
+  background:
+    linear-gradient(90deg, rgba(28, 77, 208, 0.62) 0%, rgba(40, 107, 224, 0.38) 34%, rgba(0, 0, 0, 0) 62%),
+    url("assets/hero_image.png") center right / cover no-repeat;
 }
 
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
+  background: transparent;
 }
 
 .hero-content {
   position: relative;
   z-index: 1;
   color: var(--color-white);
-  padding-top: 80px;
+  padding-top: 66px;
+  width: min(50%, 620px);
 }
 
 .hero h1 {
-  max-width: 720px;
-  font-size: clamp(3rem, 6vw, 5.5rem);
-  font-weight: 800;
+  max-width: 520px;
+  font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+  font-weight: 700;
   margin-bottom: 16px;
   opacity: 0;
   transform: translateY(24px);
@@ -235,9 +243,9 @@ select:focus-visible {
 }
 
 .hero p {
-  max-width: 520px;
-  font-size: clamp(1.125rem, 2vw, 1.25rem);
-  margin-bottom: 28px;
+  max-width: 460px;
+  font-size: 0.98rem;
+  margin-bottom: 22px;
 }
 
 .hero-actions {
@@ -247,11 +255,7 @@ select:focus-visible {
 }
 
 .sparkle {
-  position: absolute;
-  right: 4%;
-  bottom: 8%;
-  width: 110px;
-  fill: rgba(4, 241, 221, 0.4);
+  display: none;
 }
 
 @keyframes fadeSlideUp {
@@ -264,7 +268,7 @@ select:focus-visible {
 .stats {
   background: var(--gradient-primary);
   color: var(--color-white);
-  padding: 34px 0;
+  padding: 16px 0;
 }
 
 .stats-grid {
@@ -278,40 +282,34 @@ select:focus-visible {
 }
 
 .icon-wrap {
-  display: grid;
-  place-items: center;
-  margin: 0 auto 10px;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.16);
+  display: none;
 }
 
 .stat-item strong {
   display: block;
-  font-size: 2rem;
+  font-size: 1.18rem;
   line-height: 1;
   margin-bottom: 6px;
 }
 
 .stat-item span {
-  font-size: 0.875rem;
+  font-size: 0.76rem;
   opacity: 0.8;
 }
 
 .treatments {
-  background: var(--color-bg);
+  background: #ffffff;
 }
 
 .treatments-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px;
+  gap: 12px;
 }
 
 .service-card {
-  border-radius: 10px;
-  padding: 22px 14px;
+  border-radius: 8px;
+  padding: 16px 10px;
   background: var(--color-white);
   box-shadow: 0 6px 18px rgba(20, 20, 20, 0.08);
   border: 1px solid rgba(20, 20, 20, 0.08);
@@ -349,13 +347,13 @@ select:focus-visible {
 }
 
 .service-card h3 {
-  font-size: 0.98rem;
+  font-size: 0.82rem;
   line-height: 1.35;
   margin: 0;
 }
 
 .doctors {
-  background: var(--color-white);
+  background: #ffffff;
 }
 
 .doctors-grid {
@@ -366,7 +364,7 @@ select:focus-visible {
 }
 
 .doctor-card {
-  border-radius: var(--radius-card);
+  border-radius: 10px;
   background: var(--color-white);
   overflow: hidden;
   border: 1px solid rgba(18, 46, 226, 0.12);
@@ -376,12 +374,12 @@ select:focus-visible {
 
 .doctor-card img {
   width: 100%;
-  height: 300px;
+  height: 170px;
   object-fit: cover;
 }
 
 .doctor-body {
-  padding: 20px;
+  padding: 14px;
 }
 
 .doctor-card h3 {
@@ -398,6 +396,7 @@ select:focus-visible {
 
 .doctor-body p {
   color: var(--color-muted);
+  font-size: 0.82rem;
 }
 
 .doctor-link {
@@ -411,27 +410,53 @@ select:focus-visible {
 
 .appointment-grid {
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  gap: 0;
-  background: var(--color-white);
-  border: 1px solid rgba(20, 20, 20, 0.08);
-  border-radius: 12px;
-  overflow: hidden;
+  grid-template-columns: 0.95fr 1.4fr;
+  gap: 22px;
+  background: transparent;
+  border: 0;
+}
+
+.appointment-intro {
+  background: transparent;
+  border: 0;
+  padding: 10px 4px;
+}
+
+.appointment-intro h2 {
+  text-align: left;
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  margin-bottom: 12px;
+}
+
+.appointment-intro p {
+  color: #5f6575;
+  margin: 0 0 14px;
+  max-width: 320px;
+}
+
+.appointment-intro ul {
+  margin: 0;
+  padding-left: 18px;
+  color: #24324d;
+  display: grid;
+  gap: 8px;
+  font-size: 0.92rem;
 }
 
 .appointment-form-wrap {
-  background: #f9f9fb;
-  box-shadow: none;
-  border-radius: 0;
-  padding: 30px;
-  border-right: 1px solid rgba(20, 20, 20, 0.08);
+  background: #ffffff;
+  box-shadow: var(--shadow-card);
+  border-radius: 14px;
+  padding: 24px;
+  border: 1px solid rgba(18, 46, 226, 0.08);
 }
 
 .appointment-form-wrap h2 {
   text-align: left;
-  color: #1d4769;
-  margin-bottom: 18px;
+  color: #103b70;
+  margin-bottom: 14px;
   letter-spacing: 0.4px;
+  font-size: 1.5rem;
 }
 
 #appointment-form {
@@ -457,50 +482,25 @@ input,
 textarea,
 select {
   width: 100%;
-  border-radius: 2px;
+  border-radius: 8px;
   border: 1px solid rgba(20, 20, 20, 0.2);
   padding: 11px 10px;
   font-family: inherit;
-  font-size: 0.95rem;
-  background: var(--color-white);
+  font-size: 0.92rem;
+  background: #f8f9fc;
 }
 
-.appointment-info {
-  border-radius: 0;
-  background: #f0f2f4;
-  color: #1d4769;
-  overflow: hidden;
-  position: relative;
-  min-height: 100%;
-  display: flex;
-  align-items: center;
+.appointment-form-wrap .btn {
+  width: 100%;
+  margin-top: 4px;
 }
 
-.appointment-info img {
-  width: 64%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 1;
-  position: absolute;
-  right: 0;
-  top: 0;
+.testimonials {
+  background: var(--gradient-primary);
 }
 
-.info-content {
-  padding: 30px 26px;
-  width: 56%;
-  position: relative;
-  z-index: 2;
-}
-
-.info-content h3 {
-  margin: 0 0 4px;
-  color: #1d4769;
-}
-
-.info-content p {
-  margin: 0 0 16px;
-  color: #2e3a48;
+.testimonials h2 {
+  color: var(--color-white);
 }
 
 .carousel {
@@ -523,7 +523,7 @@ select {
 
 .testimonial-card {
   min-width: 100%;
-  background: var(--color-white);
+  background: rgba(255, 255, 255, 0.92);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
   padding: 24px;
@@ -555,13 +555,13 @@ select {
   margin-top: 32px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 18px;
+  gap: 8px 18px;
 }
 
 .faq-item {
-  background: transparent;
-  border-radius: 0;
-  border-bottom: 1px solid rgba(20, 20, 20, 0.12);
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid rgba(20, 20, 20, 0.1);
   overflow: hidden;
 }
 
@@ -570,7 +570,7 @@ select {
   border: 0;
   background: transparent;
   text-align: left;
-  padding: 18px 0;
+  padding: 12px 14px;
   font-family: inherit;
   font-size: 1.02rem;
   font-weight: 500;
@@ -598,15 +598,15 @@ select {
 
 .faq-answer p {
   margin: 0;
-  padding: 0 0 16px;
+  padding: 0 14px 12px;
   color: var(--color-muted);
   font-size: 0.95rem;
 }
 
 .site-footer {
-  background: var(--color-dark);
+  background: var(--gradient-primary);
   color: var(--color-white);
-  border-top: 2px solid var(--color-teal);
+  border-top: 0;
 }
 
 .footer-top {
@@ -651,7 +651,7 @@ select {
 }
 
 .footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
   text-align: center;
   padding: 18px 12px 24px;
 }
@@ -721,17 +721,8 @@ select {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .appointment-form-wrap {
-    border-right: 0;
-    border-bottom: 1px solid rgba(20, 20, 20, 0.08);
-  }
-
-  .appointment-info img {
-    width: 52%;
-  }
-
-  .info-content {
-    width: 60%;
+  .appointment-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -750,6 +741,7 @@ select {
   .brand img {
     height: 36px;
     width: auto;
+    max-width: 62vw;
   }
 
   .hero h1 {
@@ -762,6 +754,7 @@ select {
 
   .hero-content {
     padding-top: 66px;
+    width: 100%;
   }
 
   .sparkle {
@@ -788,25 +781,7 @@ select {
   }
 
   .appointment-form-wrap {
-    padding: 22px 16px;
-  }
-
-  .appointment-form-wrap h2 {
-    font-size: 2rem;
-  }
-
-  .appointment-info {
-    min-height: 340px;
-  }
-
-  .appointment-info img {
-    width: 100%;
-    opacity: 0.34;
-  }
-
-  .info-content {
-    width: 100%;
-    padding: 20px 16px;
+    padding: 20px 14px;
   }
 
   .carousel-btn {
